@@ -141,7 +141,7 @@ body.por #rot:not(.gone){display:flex}body.por #app{padding-top:46px}
 #wbar{position:relative;height:22px;border:3px solid #2b1d3d;border-radius:12px;background:#2a2150;overflow:hidden;box-shadow:0 3px 0 #2b1d3d}
 #wfill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(#ffe680,#ffb62e);transition:width .6s ease-out}
 #wticks{position:absolute;inset:0;display:flex}#wticks b{flex:1;border-right:3px solid #2b1d3d;box-shadow:inset -1px 0 0 rgba(255,255,255,.12)}#wticks b:last-child{border-right:0}
-body.ti #wbar{display:none}
+body.ti #wbar,body.ng #wbar,body.ng #panel{display:none}
 </style></head><body class="ti">
 <div id="rot" role="note"><span>Tip: turn your phone sideways for a bigger board!</span><button id="rotx" aria-label="Close tip">✕</button></div>
 <div id="app">
@@ -1055,7 +1055,7 @@ function menu(tab){tab=tab||menuTab;menuTab=tab;paused=true;modal=null;if(S&&S.u
    if(pk)b.querySelector('.pt').appendChild(portrait(pk,isT));b.onclick=()=>startLevel(i);$('map').appendChild(b)});
   let armed=false;$('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Click again to erase everything';return}SV={...freshSV(SV.mg),nick:SV.nick,pid:SV.pid,lbOn:SV.lbOn};seen.clear();save();menu('play')}}
  if(tab==='av')avTab(T);
- if(tab==='pg'){T.innerHTML=`<div class="sub">Earn smarts, buy decorations in the shop, then drag them around to build your own playground!</div><canvas id="pgprev" class="pgprev" width="2480" height="1400"></canvas><div class="sub">You own <b>${decorCount()}</b> decorations · <b>${SV.placed.length}</b> placed</div><div class="row"><button id="bdec">Decorate my playground</button><button id="bshop">Smarts Shop</button></div>`;
+ if(tab==='pg'){T.innerHTML=`<div class="sub">Earn smarts, buy decorations in the shop, then drag them around to build your own playground!</div><div class="row"><button class="pri" id="bdec">Decorate my playground</button><button id="bshop">Smarts Shop</button></div><div class="sub">You own <b>${decorCount()}</b> decorations · <b>${SV.placed.length}</b> placed</div><canvas id="pgprev" class="pgprev" width="2480" height="1400"></canvas>`;
   pgFix();const pc=$('pgprev').getContext('2d');pc.scale(2,2);drawScene(pc);$('bdec').onclick=()=>playground();$('bshop').onclick=()=>shop(null,'decor')}
  if(tab==='lb')lbTab(T);
  if(tab==='ach'){T.innerHTML='<div class="alm" id="am"></div>';ACH.forEach(a=>{const has=SV.ach[a.id],d=document.createElement('div');d.className=has?'':'dim';const pr=a.key&&!has?'<br><small>'+Math.min(SV.tot[a.key]||0,a.goal)+' / '+a.goal+'</small>':'';d.innerHTML=TROPHY(has,34)+'<span><b>'+a.n+'</b><br>'+a.d+pr+'</span>';$('am').appendChild(d)})}
@@ -1140,7 +1140,7 @@ $('snd').onclick=()=>{sfxOn=!sfxOn;$('snd').innerHTML=icon('snd',!sfxOn)};
 $('mus').innerHTML=icon('mus');$('snd').innerHTML=icon('snd');$('pause').innerHTML=icon('menu');
 $('qbox').innerHTML='';
 // the chalkboard question only shows while you can actually answer it; otherwise the board is blank
-setInterval(()=>{const can=!!S&&!paused&&!S.over&&!S.menu&&!S.pz&&!modal&&!titleOn,q=$('qbox');q.style.visibility=(qa&&!can)?'hidden':'visible'},80);
+setInterval(()=>{const can=!!S&&!paused&&!S.over&&!S.menu&&!S.pz&&!modal&&!titleOn,q=$('qbox');q.style.visibility=(qa&&!can)?'hidden':'visible';const ov=$('ov'),ng=titleOn||!S||!S.units||!!S.menu||!!S.over||(!ov.classList.contains('hide')&&!!ov.querySelector('#pgw,.shop'));if(document.body.classList.contains('ng')!==ng){document.body.classList.toggle('ng',ng);fit()}},80);
 menu('play');requestAnimationFrame(loop);
 
 
