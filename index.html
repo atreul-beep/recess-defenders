@@ -121,6 +121,21 @@ body.sc{display:block;position:fixed;inset:0;overflow:hidden;touch-action:manipu
 body.sc #app{position:absolute;left:0;top:0;transform-origin:0 0}
 body.mnu #stage{min-height:var(--stH,0px)}body.mnu canvas#c{position:absolute;inset:0;height:100%}
 #rot{top:auto;bottom:0}body.sc .pk canvas{width:52px;height:62px}body.sc .pk{font-size:15px}body.sc #panel{min-height:64px;padding:6px 12px}body.sc .qt{font-size:28px}body.sc .ans button{min-height:44px;font-size:22px}body.sc #wbar{height:16px}body.sc .stat{min-height:38px}body.sc .ib{min-height:38px}
+
+body.sc.ti #hud,body.sc.ti #panel,body.sc.ti #wbar{display:none}
+body.sd #app{width:var(--VW);height:var(--VH);max-width:none;padding:4px;display:grid;grid-template-columns:var(--sw) 1fr;grid-template-rows:var(--hh,64px) 1fr 18px;gap:4px 8px;overflow:hidden}
+body.sd #hud{display:contents}
+body.sd #cards{grid-column:1;grid-row:1;order:0;flex:none;flex-wrap:nowrap;overflow:hidden;justify-content:flex-start;padding:0;gap:5px;align-items:stretch;min-width:0}
+body.sd .pk{flex:none;padding:1px 4px 2px;font-size:13px;min-height:0;border-radius:10px;box-shadow:0 3px 0 #2b1d3d}body.sd .pk canvas{width:38px;height:45px}
+body.sd .hl{display:flex;grid-column:2;grid-row:1;align-self:center;justify-self:start;gap:4px}
+body.sd .hr{display:flex;grid-column:2;grid-row:1;align-self:center;justify-self:end;gap:5px}
+body.sd .hl .stat{min-height:34px;font-size:16px;padding:1px 10px}body.sd .hr .ib{min-height:34px;padding:2px 8px}
+body.sd #stage{grid-column:1;grid-row:2;width:var(--sw)}
+body.sd #panel{grid-column:2;grid-row:2;min-height:0;overflow:auto;padding:8px 10px;align-items:flex-start;border-width:5px}
+body.sd #wbar{grid-column:1/3;grid-row:3;height:18px;border-width:2px}
+body.sd.ng #stage{grid-column:1/3;width:auto;min-height:0}
+body.sd .qt{font-size:28px;min-width:0}body.sd .ans button{min-width:64px;font-size:24px;min-height:46px}body.sd .qin{gap:8px}
+body.sc.por #cards{order:3;flex:1 1 100%}body.sc.por .hr{margin-left:auto}
 </style></head><body class="ti">
 <div id="rot" role="note"><span>Tip: turn your phone sideways for a bigger board!</span><button id="rotx" aria-label="Close tip">✕</button></div>
 <div id="app">
@@ -1134,14 +1149,15 @@ function studentTip(k){const s=STUDENTS[k];return '<div class="tpn"><span>'+s.n+
  document.addEventListener('pointerdown',hide);window.addEventListener('scroll',hide,true);window.addEventListener('blur',hide);
  function PGD(){return typeof PG!=='undefined'&&PG&&PG.drag}})();
 // ===== auto-size to the window =====
-function fit(){const app=$('app'),b=document.body,iw=innerWidth,ih=innerHeight,small=(matchMedia('(pointer:coarse)').matches||Math.min(iw,ih)<520)&&Math.min(iw,ih)<700||/[?&]mobile=1/.test(location.search);
- b.classList.toggle('por',small&&iw<ih);b.classList.toggle('sc',small);
- let sc=1,VW=iw,VH=ih;if(small){if(iw>=ih){sc=ih/680}else{sc=iw/820}VW=iw/sc;VH=ih/sc}
- const mnu=b.classList.contains('ng')&&!b.classList.contains('ti');b.classList.toggle('mnu',mnu);
- for(let i=0;i<3;i++){const st=$('stage'),hud=$('hud');
+function fit(){const app=$('app'),b=document.body,iw=innerWidth,ih=innerHeight,small=(matchMedia('(pointer:coarse)').matches||Math.min(iw,ih)<520)&&Math.min(iw,ih)<700||/[?&]mobile=1/.test(location.search),ti=b.classList.contains('ti'),land=iw>=ih,a=iw/ih,sd=small&&land&&a>=2.05&&!ti;
+ b.classList.toggle('por',small&&!land);b.classList.toggle('sc',small);b.classList.toggle('sd',sd);
+ let sc=1,VW=iw,VH=ih;if(small){if(sd){VH=Math.max(380,Math.min(560,150.4/(a-1.771)));sc=ih/VH;VW=iw/sc}else if(land){sc=ih/680;VW=iw/sc;VH=680}else{sc=iw/640;VW=640;VH=ih/sc}}
+ const mnu=b.classList.contains('ng')&&!ti;b.classList.toggle('mnu',mnu);
+ if(sd){const hh=74,Sw=Math.floor((VH-hh-18-24)*1.771);app.style.setProperty('--VW',Math.round(VW)+'px');app.style.setProperty('--VH',Math.round(VH)+'px');app.style.setProperty('--sw',Sw+'px');app.style.setProperty('--hh',hh+'px');app.style.removeProperty('--aw')}
+ else for(let i=0;i<3;i++){const st=$('stage'),hud=$('hud');
   if(mnu){app.style.setProperty('--aw',Math.round(Math.min(VW,1240))+'px');app.style.setProperty('--stH',Math.max(300,Math.round(VH-hud.offsetHeight-30))+'px')}
   else{const extra=app.offsetHeight-st.offsetHeight;app.style.setProperty('--aw',Math.round(Math.max(300,Math.min(VW,1560,(VH-extra-6)*1.771+16)))+'px')}}
- if(small){const aw=app.offsetWidth,ah=app.offsetHeight;app.style.transform='translate('+Math.max(0,Math.round((iw-aw*sc)/2))+'px,'+(iw<ih?0:Math.max(0,Math.round((ih-ah*sc)/2)))+'px) scale('+sc+')'}else app.style.transform=''}
+ if(small){const aw=app.offsetWidth,ah=app.offsetHeight;app.style.transform='translate('+Math.max(0,Math.round((iw-aw*sc)/2))+'px,'+(land?Math.max(0,Math.round((ih-ah*sc)/2)):0)+'px) scale('+sc+')'}else app.style.transform=''}
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',()=>setTimeout(fit,150));
 $('rotx').onclick=()=>$('rot').classList.add('gone');
 document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);fit();setInterval(fit,1500);
