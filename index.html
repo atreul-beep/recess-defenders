@@ -4,7 +4,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
 <style>
 :root{--bg:#fff1cf;--ink:#2b1d3d;--card:#fffaf0;--wood:#a8743c;--wood2:#7d5226;--pri:#ff7a3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1738;--ink:#fff1cf;--card:#2d2760}}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:500 16px/1.3 Fredoka,"Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center}
 #app{width:var(--aw,min(100%,max(640px,calc((100dvh - 230px)*1.77)),1560px));padding:8px;display:flex;flex-direction:column;gap:8px}
@@ -112,7 +111,7 @@ body.por #rot:not(.gone){display:flex}body.por #app{padding-top:46px}
 #tip .tpg i{background:#7ee08a}#tip .tpb i{background:#ff8a8a}
 #tip .tps{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}#tip .tps span{background:rgba(255,255,255,.14);border-radius:8px;padding:1px 8px;font-size:12px}
 
-#wbar{position:relative;height:22px;border:3px solid #2b1d3d;border-radius:12px;background:#2a2150;overflow:hidden;box-shadow:0 3px 0 #2b1d3d}
+#wbar{position:relative;height:22px;border:3px solid #2b1d3d;border-radius:12px;background:#f3e6c4;overflow:hidden;box-shadow:0 3px 0 #2b1d3d}#wtxt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(255,246,220,.92);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;color:#2b1d3d;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6);z-index:2}
 #wfill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(#ffe680,#ffb62e);transition:width .6s ease-out}
 #wticks{position:absolute;inset:0;display:flex}#wticks b{flex:1;border-right:3px solid #2b1d3d;box-shadow:inset -1px 0 0 rgba(255,255,255,.12)}#wticks b:last-child{border-right:0}
 body.ti #wbar,body.ng #wbar,body.ng #panel{display:none}
@@ -123,18 +122,24 @@ body.mnu #stage{min-height:var(--stH,0px)}body.mnu canvas#c{position:absolute;in
 #rot{top:auto;bottom:0}body.sc .pk canvas{width:52px;height:62px}body.sc .pk{font-size:15px}body.sc #panel{min-height:64px;padding:6px 12px}body.sc .qt{font-size:28px}body.sc .ans button{min-height:44px;font-size:22px}body.sc #wbar{height:16px}body.sc .stat{min-height:38px}body.sc .ib{min-height:38px}
 
 body.sc.ti #hud,body.sc.ti #panel,body.sc.ti #wbar{display:none}
-body.sd #app{width:var(--VW);height:var(--VH);max-width:none;padding:4px;display:grid;grid-template-columns:var(--sw) 1fr;grid-template-rows:var(--hh,64px) 1fr 18px;gap:4px 8px;overflow:hidden}
+body.sd #app{width:var(--VW);height:var(--VH);max-width:none;padding:4px;display:grid;grid-template-columns:1fr var(--sw) 1fr;grid-template-rows:auto 1fr var(--ph) 20px;gap:4px 8px;overflow:hidden}
 body.sd #hud{display:contents}
-body.sd #cards{grid-column:1;grid-row:1;order:0;flex:none;flex-wrap:nowrap;overflow:hidden;justify-content:flex-start;padding:0;gap:5px;align-items:stretch;min-width:0}
-body.sd .pk{flex:none;padding:1px 4px 2px;font-size:13px;min-height:0;border-radius:10px;box-shadow:0 3px 0 #2b1d3d}body.sd .pk canvas{width:38px;height:45px}
-body.sd .hl{display:flex;grid-column:2;grid-row:1;align-self:center;justify-self:start;gap:4px}
-body.sd .hr{display:flex;grid-column:2;grid-row:1;align-self:center;justify-self:end;gap:5px}
-body.sd .hl .stat{min-height:34px;font-size:16px;padding:1px 10px}body.sd .hr .ib{min-height:34px;padding:2px 8px}
-body.sd #stage{grid-column:1;grid-row:2;width:var(--sw)}
-body.sd #panel{grid-column:2;grid-row:2;min-height:0;overflow:auto;padding:8px 10px;align-items:flex-start;border-width:5px}
-body.sd #wbar{grid-column:1/3;grid-row:3;height:18px;border-width:2px}
-body.sd.ng #stage{grid-column:1/3;width:auto;min-height:0}
-body.sd .qt{font-size:28px;min-width:0}body.sd .ans button{min-width:64px;font-size:24px;min-height:46px}body.sd .qin{gap:8px}
+body.sd #cards{grid-column:1;grid-row:2;order:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start;justify-items:center;padding:0;overflow:hidden;min-width:0}
+body.sd .pk{padding:2px 4px 3px;font-size:14px;min-height:0;border-radius:10px;box-shadow:0 3px 0 #2b1d3d}body.sd .pk canvas{width:48px;height:57px}
+body.sd .hl{display:flex;grid-column:3;grid-row:2;align-self:start;justify-self:end;gap:4px}
+body.sd .hr{display:flex;grid-column:3;grid-row:2;align-self:end;justify-self:end;gap:6px}
+body.sd .hl .stat{min-height:38px;font-size:18px;padding:1px 12px}body.sd .hr .ib{min-height:40px;min-width:40px;padding:2px 8px}
+body.sd #stage{grid-column:2;grid-row:2;width:var(--sw);align-self:start}
+body.sd #panel{grid-column:1/4;grid-row:3;max-height:var(--ph);min-height:0;overflow:hidden;padding:6px 14px;border-width:5px;align-items:center}
+body.sd #wbar{grid-column:1/4;grid-row:4;height:20px;border-width:2px}body.sd #wtxt{font-size:12px}
+body.sd.ng #stage{grid-column:1/4;grid-row:2/5;width:auto;height:auto;min-height:0;align-self:stretch}body.sd.ng #cards{display:none}
+body.sd.ng .hl{grid-column:1;grid-row:1;justify-self:start;align-self:center}
+body.sd.ng .hr{grid-column:3;grid-row:1;justify-self:end;align-self:center}
+body.sd #qbox{display:flex;align-items:center;gap:12px;width:100%}
+body.sd .qin{flex-wrap:nowrap;gap:12px;flex:1 1 0;min-width:0;align-items:center}
+body.sd .qt{flex:1 1 0;min-width:0;font-size:24px;line-height:1.15;max-height:2.35em;overflow:hidden}
+body.sd .ans{flex:none;flex-wrap:nowrap}body.sd .ans button{min-width:64px;font-size:24px;min-height:46px}
+body.sd .pqh{flex:none;max-width:150px;font-size:12px;line-height:1.15}
 body.sc.por #cards{order:3;flex:1 1 100%}body.sc.por .hr{margin-left:auto}
 </style></head><body class="ti">
 <div id="rot" role="note"><span>Tip: turn your phone sideways for a bigger board!</span><button id="rotx" aria-label="Close tip">✕</button></div>
@@ -147,7 +152,7 @@ body.sc.por #cards{order:3;flex:1 1 100%}body.sc.por .hr{margin-left:auto}
 <div class="hr"><button class="ib" id="mus" aria-label="Music"></button><button class="ib" id="snd" aria-label="Sound effects"></button><button class="ib" id="pause" aria-label="Menu"></button></div></div>
 <div id="toast" role="status"></div><div id="stage"><canvas id="c"></canvas><div id="ov" class="ov"></div><div id="title"><h1 class="vh">Students vs Teachers: Recess Defenders</h1><canvas id="tc"></canvas><div id="tui"><div id="tstat" aria-live="polite">Loading...</div><div id="tbar"><i id="tfill"></i></div><button id="tplay" class="pri hide">Tap to Play</button></div></div></div>
 <div id="panel"><div id="qbox"></div></div>
-<div id="wbar" role="progressbar" aria-label="Wave progress" aria-valuemin="0" aria-valuemax="100"><i id="wfill"></i><div id="wticks"></div></div>
+<div id="wbar" role="progressbar" aria-label="Wave progress" aria-valuemin="0" aria-valuemax="100"><i id="wfill"></i><div id="wticks"></div><span id="wtxt"></span></div>
 </div>
 <script>
 // ===== CONSTANTS & DATA =====
@@ -588,7 +593,7 @@ function ptSrc(k,isT){const key=k+(isT?'T':'S');if(!PTC[key]){const cc=document.
 const ptBB=(k,isT)=>bboxOf('p'+k+(isT?'T':'S'),ptSrc(k,isT),2);
 function portrait(k,isT,w=58,h=80){const bb=ptBB(k,isT),pad=3,l=bb.l-pad,r=bb.r+pad,t=bb.t-pad,bt=bb.b+pad,sc=Math.min(w/(r-l),h/(bt-t)),cc=document.createElement('canvas');cc.width=w*2;cc.height=h*2;const c=cc.getContext('2d');c.imageSmoothingQuality='high';const dw=(r-l)*sc*2,dh=(bt-t)*sc*2;c.drawImage(ptSrc(k,isT),(l+82)*2,(t+188)*2,(r-l)*2,(bt-t)*2,(w*2-dw)/2,(h*2-dh)/2,dw,dh);return cc}
 function buildCards(){const c=$('cards');c.innerHTML='';unlocked.forEach((k,i)=>{const s=STUDENTS[k],b=document.createElement('button');b.className='pk no';b.id='pk'+k;b.appendChild(portrait(k));const l=document.createElement('b');l.innerHTML=BULB.replace(/26/g,'14')+s.cost;b.appendChild(l);const cd=document.createElement('span');cd.className='cd';b.appendChild(cd);b.setAttribute('aria-label',s.n+', costs '+s.cost+' lightbulbs. Drag onto the blacktop to place.');b._tip=studentTip(k);b.addEventListener('pointerdown',e=>cardDown(e,k));b.onclick=e=>{if(e.detail===0)say('Drag the student onto the blacktop with a mouse or a finger.')};c.appendChild(b)})}
-function hud(){if(!S)return;$('bulbs').textContent=S.bulbs;$('wave').textContent=S.wave;{const n=S.waves.length,done=S.wave>=n&&!S.spawnQ.length&&!S.foes.length,p=done?1:Math.min(.97,S.wave/n),w=$('wbar');$('wfill').style.width=Math.round(p*100)+'%';w.setAttribute('aria-valuenow',Math.round(p*100));w.dataset.tip='Level '+(lvl+1)+' · Wave '+S.wave+' of '+n}unlocked.forEach(k=>{const b=$('pk'+k);if(!b)return;const cd=S.cds[k]||0,can=S.bulbs>=STUDENTS[k].cost&&cd<=0;if(can&&!b._can&&S.t>1)sfx(990,.09,'triangle',.08);b._can=can;b.classList.toggle('can',can);b.classList.toggle('no',!can);b.classList.toggle('sel',!!drag&&drag.k===k);b.querySelector('.cd').style.height=(cd>0?cd/STUDENTS[k].cd*100:0)+'%'})}
+function hud(){if(!S)return;$('bulbs').textContent=S.bulbs;$('wave').textContent=S.wave;{const n=S.waves.length,done=S.wave>=n&&!S.spawnQ.length&&!S.foes.length,p=done?1:Math.min(.97,S.wave/n),w=$('wbar');$('wfill').style.width=Math.round(p*100)+'%';w.setAttribute('aria-valuenow',Math.round(p*100));w.dataset.tip='Level '+(lvl+1)+' · Wave '+S.wave+' of '+n;$('wtxt').textContent=S.wave<1?'Get ready!':(done?'Recess saved!':'Wave '+S.wave+' of '+n)}unlocked.forEach(k=>{const b=$('pk'+k);if(!b)return;const cd=S.cds[k]||0,can=S.bulbs>=STUDENTS[k].cost&&cd<=0;if(can&&!b._can&&S.t>1)sfx(990,.09,'triangle',.08);b._can=can;b.classList.toggle('can',can);b.classList.toggle('no',!can);b.classList.toggle('sel',!!drag&&drag.k===k);b.querySelector('.cd').style.height=(cd>0?cd/STUDENTS[k].cd*100:0)+'%'})}
 function place(c,r){if(!sel||S.over||paused||c<0||c>=COLS||r<0||r>=ROWS)return;const s=STUDENTS[sel];if(S.bulbs<s.cost){say('Not enough lightbulbs. Answer a question!');sfx(180,.15,'square');return}if((S.cds[sel]||0)>0||S.units.some(u=>u.c===c&&u.r===r))return;
  S.bulbs-=s.cost;S.cds[sel]=s.cd;S.units.push({k:sel,c,r,hp:s.hp,max:s.hp,t:Math.random()*2,tm:0,stun:0,buff:1});S.L.types.add(sel);
  if(sel==='brain'&&S.units.filter(u=>u.k==='brain').length>=4)ach('brains');if(S.L.types.size>=8)ach('roster');sfx(440,.08,'triangle');sfx(660,.1,'triangle');hud()}
@@ -1149,11 +1154,11 @@ function studentTip(k){const s=STUDENTS[k];return '<div class="tpn"><span>'+s.n+
  document.addEventListener('pointerdown',hide);window.addEventListener('scroll',hide,true);window.addEventListener('blur',hide);
  function PGD(){return typeof PG!=='undefined'&&PG&&PG.drag}})();
 // ===== auto-size to the window =====
-function fit(){const app=$('app'),b=document.body,iw=innerWidth,ih=innerHeight,small=(matchMedia('(pointer:coarse)').matches||Math.min(iw,ih)<520)&&Math.min(iw,ih)<700||/[?&]mobile=1/.test(location.search),ti=b.classList.contains('ti'),land=iw>=ih,a=iw/ih,sd=small&&land&&a>=2.05&&!ti;
+function fit(){const app=$('app'),b=document.body,iw=innerWidth,ih=innerHeight,small=(matchMedia('(pointer:coarse)').matches||Math.min(iw,ih)<520)&&Math.min(iw,ih)<700||/[?&]mobile=1/.test(location.search),ti=b.classList.contains('ti'),land=iw>=ih,a=iw/ih,sd=small&&land&&a>=2.1&&!ti;
  b.classList.toggle('por',small&&!land);b.classList.toggle('sc',small);b.classList.toggle('sd',sd);
- let sc=1,VW=iw,VH=ih;if(small){if(sd){VH=Math.max(380,Math.min(560,150.4/(a-1.771)));sc=ih/VH;VW=iw/sc}else if(land){sc=ih/680;VW=iw/sc;VH=680}else{sc=iw/640;VW=640;VH=ih/sc}}
+ let sc=1,VW=iw,VH=ih;if(small){if(sd){VH=520;sc=ih/VH;VW=iw/sc}else if(land){sc=ih/680;VW=iw/sc;VH=680}else{sc=iw/640;VW=640;VH=ih/sc}}
  const mnu=b.classList.contains('ng')&&!ti;b.classList.toggle('mnu',mnu);
- if(sd){const hh=74,Sw=Math.floor((VH-hh-18-24)*1.771);app.style.setProperty('--VW',Math.round(VW)+'px');app.style.setProperty('--VH',Math.round(VH)+'px');app.style.setProperty('--sw',Sw+'px');app.style.setProperty('--hh',hh+'px');app.style.removeProperty('--aw')}
+ if(sd){const ph=72,Sw=Math.min(Math.floor((VH-8-12-ph-20)*1.771),Math.floor(VW-324));app.style.setProperty('--VW',Math.round(VW)+'px');app.style.setProperty('--VH',Math.round(VH)+'px');app.style.setProperty('--sw',Sw+'px');app.style.setProperty('--ph',ph+'px');app.style.removeProperty('--aw')}
  else for(let i=0;i<3;i++){const st=$('stage'),hud=$('hud');
   if(mnu){app.style.setProperty('--aw',Math.round(Math.min(VW,1240))+'px');app.style.setProperty('--stH',Math.max(300,Math.round(VH-hud.offsetHeight-30))+'px')}
   else{const extra=app.offsetHeight-st.offsetHeight;app.style.setProperty('--aw',Math.round(Math.max(300,Math.min(VW,1560,(VH-extra-6)*1.771+16)))+'px')}}
@@ -1161,4 +1166,7 @@ function fit(){const app=$('app'),b=document.body,iw=innerWidth,ih=innerHeight,s
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',()=>setTimeout(fit,150));
 $('rotx').onclick=()=>$('rot').classList.add('gone');
 document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);fit();setInterval(fit,1500);
+
+(function(){const q=$('qbox');function fq(){const t=q.querySelector('.qt');if(!t)return;t.style.fontSize='';if(!document.body.classList.contains('sd'))return;let f=24;t.style.fontSize=f+'px';while(f>13&&t.scrollHeight>t.clientHeight+1){f--;t.style.fontSize=f+'px'}}
+ new MutationObserver(fq).observe(q,{childList:true});window.addEventListener('resize',()=>setTimeout(fq,200))})();
 </script></body></html>
